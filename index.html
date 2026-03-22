@@ -21,50 +21,50 @@
                 <h1>Medi Den</h1>
             </div>
             <ul class="nav-links">
-    <!-- Menu NIKE -->
-    <li class="dropdown">
-        <a href="#">NIKE <i class="fas fa-chevron-down"></i></a>
-        <ul class="dropdown-content">
-            <li><a href="#">GIÀY NIKE NAM</a></li>
-            <li><a href="#">GIÀY NIKE NỮ</a></li>
-            <li><a href="#">Jordan</a></li>
-            <li><a href="#">Air Force 1</a></li>
-            <li><a href="#">Air Zoom Pegasus</a></li>
-        </ul>
-    </li>
+                <!-- Menu NIKE -->
+                <li class="dropdown">
+                    <a href="#">NIKE <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">GIÀY NIKE NAM</a></li>
+                        <li><a href="#">GIÀY NIKE NỮ</a></li>
+                        <li><a href="#">Jordan</a></li>
+                        <li><a href="#">Air Force 1</a></li>
+                        <li><a href="#">Air Zoom Pegasus</a></li>
+                    </ul>
+                </li>
 
-    <!-- Menu ADIDAS -->
-    <li class="dropdown">
-        <a href="#">ADIDAS <i class="fas fa-chevron-down"></i></a>
-        <ul class="dropdown-content">
-            <li><a href="#">Ultra Boost</a></li>
-            <li><a href="#">Adidas NMD</a></li>
-            <li><a href="#">Stan Smith</a></li>
-            <li><a href="#">Superstar</a></li>
-        </ul>
-    </li>
+                <!-- Menu ADIDAS -->
+                <li class="dropdown">
+                    <a href="#">ADIDAS <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Ultra Boost</a></li>
+                        <li><a href="#">Adidas NMD</a></li>
+                        <li><a href="#">Stan Smith</a></li>
+                        <li><a href="#">Superstar</a></li>
+                    </ul>
+                </li>
 
-    <!-- Menu JORDAN -->
-    <li class="dropdown">
-        <a href="#">JORDAN <i class="fas fa-chevron-down"></i></a>
-        <ul class="dropdown-content">
-            <li><a href="#">Jordan 1 High</a></li>
-            <li><a href="#">Jordan 1 Low</a></li>
-            <li><a href="#">Jordan 4</a></li>
-        </ul>
-    </li>
+                <!-- Menu JORDAN -->
+                <li class="dropdown">
+                    <a href="#">JORDAN <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">Jordan 1 High</a></li>
+                        <li><a href="#">Jordan 1 Low</a></li>
+                        <li><a href="#">Jordan 4</a></li>
+                    </ul>
+                </li>
 
-    <!-- Menu HÃNG KHÁC -->
-    <li class="dropdown">
-        <a href="#">HÃNG KHÁC <i class="fas fa-chevron-down"></i></a>
-        <ul class="dropdown-content">
-            <li><a href="#">PUMA</a></li>
-            <li><a href="#">New Balance</a></li>
-            <li><a href="#">Converse</a></li>
-            <li><a href="#">Vans</a></li>
-        </ul>
-    </li>
-</ul>
+                <!-- Menu HÃNG KHÁC -->
+                <li class="dropdown">
+                    <a href="#">HÃNG KHÁC <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-content">
+                        <li><a href="#">PUMA</a></li>
+                        <li><a href="#">New Balance</a></li>
+                        <li><a href="#">Converse</a></li>
+                        <li><a href="#">Vans</a></li>
+                    </ul>
+                </li>
+            </ul>
             <div class="search-box">
                 <input type="text" placeholder="Tìm kiếm...">
                 <button><i class="fas fa-search"></i></button>
@@ -95,9 +95,33 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <aside class="sidebar">
-        <div class="icon-btn"><i class="fas fa-shopping-cart"></i></div>
+        <!-- Thêm id và thẻ số lượng vào đây -->
+        <div class="icon-btn" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count">0</span> <!-- Số nhảy ở đây -->
+        </div>
         <div class="icon-btn"><i class="fas fa-cog"></i></div>
     </aside>
+
+    <div id="mini-cart" class="mini-cart">
+        <div class="cart-header">
+            <h3>GIỎ HÀNG</h3>
+            <span class="close-mini-cart" onclick="toggleCart()">&times;</span>
+        </div>
+
+        <div id="cart-items-list">
+            <!-- Sản phẩm sẽ tự động hiện ở đây qua JavaScript -->
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-price">
+                <span>TỔNG TIỀN:</span>
+                <span id="cart-total-amount">0đ</span>
+            </div>
+            <button class="btn-checkout">THANH TOÁN</button>
+        </div>
+    </div>
+
     <div class="content">
         <div class="services-container">
             <!-- Mục 1 -->
@@ -145,260 +169,385 @@
             </div>
         </div>
     </div>
-<!-- PHẦN NIKE -->
-<section class="category-block">
-    <h1 class="title">GIÀY CHÍNH HÃNG NIKE</h1>
-    <div class="product-grid">
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Nike"></div>
-            <h3>Nike Air Max 270</h3>
-            <p class="price">3.200.000 VNĐ</p>
-            <button class="add-cart" 
-    onclick="openProductModal(this)"
-    data-name="Nike Air Max 270" 
-    data-price="3.200.000 VNĐ" 
-    data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
-    data-desc="Đế Air Max êm ái, thiết kế thể thao hiện đại giúp bạn thoải mái vận động cả ngày dài."
-    data-brand="Nike">
-    Xem chi tiết
-</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772" alt="Nike"></div>
-            <h3>Nike Waffle One</h3>
-            <p class="price">2.850.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa" alt="Nike"></div>
-            <h3>Nike Zoom Fly 4</h3>
-            <p class="price">3.500.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Nike"></div>
-            <h3>Nike Air Force 1</h3>
-            <p class="price">2.600.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-
-        <!-- 4 sản phẩm ẩn - sẽ hiện khi bấm nút (Hàng 2) -->
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329" alt="Nike"></div>
-            <h3>Nike Furyosa</h3>
-            <p class="price">4.100.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a" alt="Nike"></div>
-            <h3>Nike Jordan Pink</h3>
-            <p class="price">5.200.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9" alt="Nike"></div>
-            <h3>Nike React Vision</h3>
-            <p class="price">3.800.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3" alt="Nike"></div>
-            <h3>Nike Blazer Mid</h3>
-            <p class="price">3.100.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-    </div>
-    <div class="load-more-wrapper">
-        <button class="btn-load-more" onclick="showMore(this)">Xem thêm <i class="fas fa-chevron-down"></i></button>
-    </div>
-</section>
-
-<!-- PHẦN ADIDAS -->
-<section class="category-block">
-    <h1 class="title">GIÀY CHÍNH HÃNG ADIDAS</h1>
-    <div class="product-grid">
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Nike"></div>
-            <h3>Nike Air Max 270</h3>
-            <p class="price">3.200.000 VNĐ</p>
-            <button class="add-cart" 
-    onclick="openProductModal(this)"
-    data-name="Nike Air Max 270" 
-    data-price="3.200.000 VNĐ" 
-    data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
-    data-desc="Đế Air Max êm ái, thiết kế thể thao hiện đại giúp bạn thoải mái vận động cả ngày dài."
-    data-brand="Nike">
-    Xem chi tiết
-</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772" alt="Nike"></div>
-            <h3>Nike Waffle One</h3>
-            <p class="price">2.850.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa" alt="Nike"></div>
-            <h3>Nike Zoom Fly 4</h3>
-            <p class="price">3.500.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Nike"></div>
-            <h3>Nike Air Force 1</h3>
-            <p class="price">2.600.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-
-        <!-- 4 sản phẩm ẩn - sẽ hiện khi bấm nút (Hàng 2) -->
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329" alt="Nike"></div>
-            <h3>Nike Furyosa</h3>
-            <p class="price">4.100.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a" alt="Nike"></div>
-            <h3>Nike Jordan Pink</h3>
-            <p class="price">5.200.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9" alt="Nike"></div>
-            <h3>Nike React Vision</h3>
-            <p class="price">3.800.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3" alt="Nike"></div>
-            <h3>Nike Blazer Mid</h3>
-            <p class="price">3.100.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-    </div>
-     <div class="load-more-wrapper">
-        <button class="btn-load-more" onclick="showMore(this)">Xem thêm <i class="fas fa-chevron-down"></i></button>
-    </div>
-</section>
-
-
-<!-- PHẦN ADIDAS -->
-<section class="category-block">
-    <h1 class="title">GIÀY CHÍNH HÃNG JORDAN</h1>
-    <div class="product-grid">
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Nike"></div>
-            <h3>Nike Air Max 270</h3>
-            <p class="price">3.200.000 VNĐ</p>
-            <button class="add-cart" 
-    onclick="openProductModal(this)"
-    data-name="Nike Air Max 270" 
-    data-price="3.200.000 VNĐ" 
-    data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
-    data-desc="Đế Air Max êm ái, thiết kế thể thao hiện đại giúp bạn thoải mái vận động cả ngày dài."
-    data-brand="Nike">
-    Xem chi tiết
-</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772" alt="Nike"></div>
-            <h3>Nike Waffle One</h3>
-            <p class="price">2.850.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa" alt="Nike"></div>
-            <h3>Nike Zoom Fly 4</h3>
-            <p class="price">3.500.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519" alt="Nike"></div>
-            <h3>Nike Air Force 1</h3>
-            <p class="price">2.600.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-
-        <!-- 4 sản phẩm ẩn - sẽ hiện khi bấm nút (Hàng 2) -->
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329" alt="Nike"></div>
-            <h3>Nike Furyosa</h3>
-            <p class="price">4.100.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a" alt="Nike"></div>
-            <h3>Nike Jordan Pink</h3>
-            <p class="price">5.200.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9" alt="Nike"></div>
-            <h3>Nike React Vision</h3>
-            <p class="price">3.800.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-        <div class="product-card hidden-item">
-            <div class="product-img"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3" alt="Nike"></div>
-            <h3>Nike Blazer Mid</h3>
-            <p class="price">3.100.000 VNĐ</p>
-            <button class="add-cart">Xem chi tiết</button>
-        </div>
-    </div>
-     <div class="load-more-wrapper">
-        <button class="btn-load-more" onclick="showMore(this)">Xem thêm <i class="fas fa-chevron-down"></i></button>
-    </div>
-</section>
-
-
-
-
- <!-- Cửa sổ chi tiết sản phẩm (Modal) -->
-<div id="productModal" class="modal">
-    <div class="modal-content">
-        <span class="close-btn" onclick="closeModal()">&times;</span>
-        <div class="modal-body">
-            <!-- Bên trái: Ảnh lớn -->
-            <div class="modal-left">
-                <img id="modalImg" src="" alt="Sản phẩm">
+    <!-- PHẦN NIKE -->
+    <section class="category-block">
+        <h1 class="title">GIÀY CHÍNH HÃNG NIKE</h1>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+                        alt="Nike"></div>
+                <h3>Nike Air Max 270</h3>
+                <p class="price">3.200.000 VNĐ</p>
+                <button class="add-cart" onclick="openProductModal(this)" data-name="Nike Air Max 270"
+                    data-price="3.200.000 VNĐ" data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+                    data-desc="Đế Air Max êm ái, thiết kế thể thao hiện đại giúp bạn thoải mái vận động cả ngày dài."
+                    data-brand="Nike">
+                    Xem chi tiết
+                </button>
             </div>
-            
-            <!-- Bên phải: Thông tin chi tiết -->
-            <div class="modal-right">
-                <h2 id="modalName">Tên sản phẩm</h2>
-                <p class="brand-info">Thương hiệu: <span id="modalBrand">Chính hãng</span> | Tình trạng: <span>Còn hàng</span></p>
-                <div class="modal-price-container">
-                    <span id="modalPrice" class="price-main">0đ</span>
-                </div>
-                
-                <p id="modalDesc" class="product-description"></p>
+            <!-- Sản phẩm 2 (Cập nhật mới) -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772"
+                        alt="Nike"></div>
+                <h3>Nike Waffle One</h3>
+                <p class="price">2.850.000 VNĐ</p>
+                <button class="add-cart" onclick="openProductModal(this)" data-name="Nike Waffle One"
+                    data-price="2.850.000 VNĐ" data-img="https://images.unsplash.com/photo-1549298916-b41d501d3772"
+                    data-desc="Sự kết hợp hoàn hảo giữa phong cách cổ điển và hiện đại với phần lưới thoáng khí."
+                    data-brand="Nike">
+                    Xem chi tiết
+                </button>
+            </div>
 
-                <div class="size-section">
-                    <h4>Kích thước:</h4>
-                    <div class="size-options">
-                        <button>40.5</button>
-                        <button>42</button>
-                        <button>42.5</button>
-                    </div>
-                </div>
+            <!-- Sản phẩm 3 (Cập nhật mới) -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa"
+                        alt="Nike"></div>
+                <h3>Nike Zoom Fly 4</h3>
+                <p class="price">3.500.000 VNĐ</p>
+                <button class="add-cart" onclick="openProductModal(this)" data-name="Nike Zoom Fly 4"
+                    data-price="3.500.000 VNĐ" data-img="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa"
+                    data-desc="Đôi giày chạy bộ chuyên nghiệp với công nghệ đệm Zoom cực kỳ nảy." data-brand="Nike">
+                    Xem chi tiết
+                </button>
+            </div>
 
-                <div class="quantity-section">
-                    <h4>Số lượng:</h4>
-                    <div class="qty-input">
-                        <button>-</button>
-                        <input type="number" value="1" min="1">
-                        <button>+</button>
-                    </div>
-                </div>
+            <!-- Sản phẩm 4 (Cập nhật mới) -->
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519"
+                        alt="Nike"></div>
+                <h3>Nike Air Force 1</h3>
+                <p class="price">2.600.000 VNĐ</p>
+                <button class="add-cart" onclick="openProductModal(this)" data-name="Nike Air Force 1"
+                    data-price="2.600.000 VNĐ" data-img="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519"
+                    data-desc="Huyền thoại street-style với đế cao su bền bỉ và vẻ ngoài trắng tinh khôi."
+                    data-brand="Nike">
+                    Xem chi tiết
+                </button>
+            </div>
 
-                <div class="modal-actions">
-                    <button class="btn-buy-now">MUA NGAY <br><span>Giao hàng thanh toán (COD)</span></button>
-                    <button class="btn-hotline">Hotline <br><span>099999999</span></button>
-                </div>
+            <!-- 4 sản phẩm ẩn - sẽ hiện khi bấm nút (Hàng 2) -->
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329"
+                        alt="Nike"></div>
+                <h3>Nike Furyosa</h3>
+                <p class="price">4.100.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a"
+                        alt="Nike"></div>
+                <h3>Nike Jordan Pink</h3>
+                <p class="price">5.200.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9"
+                        alt="Nike"></div>
+                <h3>Nike React Vision</h3>
+                <p class="price">3.800.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3"
+                        alt="Nike"></div>
+                <h3>Nike Blazer Mid</h3>
+                <p class="price">3.100.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
             </div>
         </div>
+        <div class="load-more-wrapper">
+            <button class="btn-load-more" onclick="showMore(this)">Xem thêm <i class="fas fa-chevron-down"></i></button>
+        </div>
+    </section>
+
+    <!-- PHẦN ADIDAS -->
+    <section class="category-block">
+        <h1 class="title">GIÀY CHÍNH HÃNG ADIDAS</h1>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+                        alt="Nike"></div>
+                <h3>Nike Air Max 270</h3>
+                <p class="price">3.200.000 VNĐ</p>
+                <button class="add-cart" onclick="openProductModal(this)" data-name="Nike Air Max 270"
+                    data-price="3.200.000 VNĐ" data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+                    data-desc="Đế Air Max êm ái, thiết kế thể thao hiện đại giúp bạn thoải mái vận động cả ngày dài."
+                    data-brand="Nike">
+                    Xem chi tiết
+                </button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772"
+                        alt="Nike"></div>
+                <h3>Nike Waffle One</h3>
+                <p class="price">2.850.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa"
+                        alt="Nike"></div>
+                <h3>Nike Zoom Fly 4</h3>
+                <p class="price">3.500.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519"
+                        alt="Nike"></div>
+                <h3>Nike Air Force 1</h3>
+                <p class="price">2.600.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+
+            <!-- 4 sản phẩm ẩn - sẽ hiện khi bấm nút (Hàng 2) -->
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329"
+                        alt="Nike"></div>
+                <h3>Nike Furyosa</h3>
+                <p class="price">4.100.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a"
+                        alt="Nike"></div>
+                <h3>Nike Jordan Pink</h3>
+                <p class="price">5.200.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9"
+                        alt="Nike"></div>
+                <h3>Nike React Vision</h3>
+                <p class="price">3.800.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3"
+                        alt="Nike"></div>
+                <h3>Nike Blazer Mid</h3>
+                <p class="price">3.100.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+        </div>
+        <div class="load-more-wrapper">
+            <button class="btn-load-more" onclick="showMore(this)">Xem thêm <i class="fas fa-chevron-down"></i></button>
+        </div>
+    </section>
+
+
+    <!-- PHẦN ADIDAS -->
+    <section class="category-block">
+        <h1 class="title">GIÀY CHÍNH HÃNG JORDAN</h1>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+                        alt="Nike"></div>
+                <h3>Nike Air Max 270</h3>
+                <p class="price">3.200.000 VNĐ</p>
+                <button class="add-cart" onclick="openProductModal(this)" data-name="Nike Air Max 270"
+                    data-price="3.200.000 VNĐ" data-img="https://images.unsplash.com/photo-1542291026-7eec264c27ff"
+                    data-desc="Đế Air Max êm ái, thiết kế thể thao hiện đại giúp bạn thoải mái vận động cả ngày dài."
+                    data-brand="Nike">
+                    Xem chi tiết
+                </button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1549298916-b41d501d3772"
+                        alt="Nike"></div>
+                <h3>Nike Waffle One</h3>
+                <p class="price">2.850.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa"
+                        alt="Nike"></div>
+                <h3>Nike Zoom Fly 4</h3>
+                <p class="price">3.500.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519"
+                        alt="Nike"></div>
+                <h3>Nike Air Force 1</h3>
+                <p class="price">2.600.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+
+            <!-- 4 sản phẩm ẩn - sẽ hiện khi bấm nút (Hàng 2) -->
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329"
+                        alt="Nike"></div>
+                <h3>Nike Furyosa</h3>
+                <p class="price">4.100.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a"
+                        alt="Nike"></div>
+                <h3>Nike Jordan Pink</h3>
+                <p class="price">5.200.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1582588678413-dbf45f4823e9"
+                        alt="Nike"></div>
+                <h3>Nike React Vision</h3>
+                <p class="price">3.800.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+            <div class="product-card hidden-item">
+                <div class="product-img"><img src="https://images.unsplash.com/photo-1552346154-21d32810aba3"
+                        alt="Nike"></div>
+                <h3>Nike Blazer Mid</h3>
+                <p class="price">3.100.000 VNĐ</p>
+                <button class="add-cart">Xem chi tiết</button>
+            </div>
+        </div>
+        <div class="load-more-wrapper">
+            <button class="btn-load-more" onclick="showMore(this)">Xem thêm <i class="fas fa-chevron-down"></i></button>
+        </div>
+    </section>
+
+
+
+
+    <!-- Cửa sổ chi tiết sản phẩm (Modal) -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="modal-body">
+                <!-- Bên trái: Ảnh lớn -->
+                <div class="modal-left">
+                    <img id="modalImg" src="" alt="Sản phẩm">
+                </div>
+
+                <!-- Bên phải: Thông tin chi tiết -->
+                <div class="modal-right">
+                    <h2 id="modalName">Tên sản phẩm</h2>
+                    <p class="brand-info">Thương hiệu: <span id="modalBrand">Chính hãng</span> | Tình trạng: <span>Còn
+                            hàng</span></p>
+                    <div class="modal-price-container">
+                        <span id="modalPrice" class="price-main">0đ</span>
+                    </div>
+
+                    <p id="modalDesc" class="product-description"></p>
+
+                    <div class="size-section">
+                        <h4>Kích thước:</h4>
+                        <div class="size-options">
+                            <button>40.5</button>
+                            <button>42</button>
+                            <button>42.5</button>
+                        </div>
+                    </div>
+
+                    <div class="quantity-section">
+                        <h4>Số lượng:</h4>
+                        <div class="qty-input">
+                            <button>-</button>
+                            <input type="number" value="1" min="1">
+                            <button>+</button>
+                        </div>
+                    </div>
+
+                    <div class="modal-actions">
+                        <button class="btn-buy-now" onclick="buyNowFromModal()">
+                            MUA NGAY <br><span>Giao hàng thanh toán (COD)</span>
+                        </button>
+
+                        <button class="btn-add-to-cart" onclick="addToCart()">THÊM VÀO GIỎ <br><span>Thêm để mua
+                                sau</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-</div>
+
+    <!-- PHẦN THANH TOÁN 3 BƯỚC (Dán vào đây) -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content checkout-container">
+            <span class="close-btn" onclick="closeCheckout()">&times;</span>
+
+            <div class="checkout-layout">
+                <!-- Cột trái: Các bước nhập liệu -->
+                <div class="checkout-main">
+                    <!-- Bước 1: Thông tin -->
+                    <div id="step-1" class="checkout-step active">
+                        <h2 class="pink-title">Thông tin giao hàng</h2>
+                        <form id="form-info">
+                            <div class="input-group">
+                                <input type="text" id="fullname" placeholder="Họ và tên" class="pink-input">
+                                <small class="error-msg" id="name-error"></small>
+                            </div>
+
+                            <div class="row-flex">
+                                <div class="input-group">
+                                    <input type="email" id="email" placeholder="Email" class="pink-input">
+                                    <small class="error-msg" id="email-error"></small>
+                                </div>
+                                <div class="input-group">
+                                    <input type="tel" id="phone" placeholder="Số điện thoại" class="pink-input">
+                                    <small class="error-msg" id="phone-error"></small>
+                                </div>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="text" id="address" placeholder="Địa chỉ nhận hàng" class="pink-input">
+                                <small class="error-msg" id="address-error"></small>
+                            </div>
+
+                            <button type="button" class="btn-pink-large" onclick="validateStep1()">TIẾP TỤC ĐẾN PHƯƠNG
+                                THỨC THANH TOÁN</button>
+                        </form>
+                    </div>
+
+                    <!-- Bước 2: Thanh toán -->
+                    <div id="step-2" class="checkout-step">
+                        <h3 class="pink-title">Phương thức vận chuyển</h3>
+                        <div class="shipping-box">
+                            <input type="radio" checked> Giao hàng tận nơi - 35,000đ
+                        </div>
+
+                        <h3 class="pink-title">Phương thức thanh toán</h3>
+                        <div class="payment-methods">
+                            <label class="payment-item">
+                                <input type="radio" name="payment" value="COD" checked>
+                                <span>Thanh toán khi giao hàng (COD)</span>
+                            </label>
+                            <label class="payment-item">
+                                <input type="radio" name="payment" value="Bank">
+                                <span>Chuyển khoản qua ngân hàng</span>
+                            </label>
+
+                            <div id="bank-info" class="bank-details-box">
+                                <p>Ngân hàng TMCP Kỹ Thương Việt Nam (Techcombank)</p>
+                                <p>STK: <strong>19061706200888</strong></p>
+                                <p>Chủ TK: <strong>DANG HUNG ANH</strong></p>
+                                <p class="note">*Vui lòng ghi nội dung: [Họ tên + SĐT đặt hàng]</p>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-pink-large" onclick="completeOrder()">HOÀN TẤT ĐƠN
+                            HÀNG</button>
+                    </div>
+
+                    <!-- Bước 3: Hoàn tất -->
+                    <div id="step-3" class="checkout-step text-center">
+                        <div class="success-icon">♥</div>
+                        <h2 class="pink-title">Đặt hàng thành công!</h2>
+                        <p>Cảm ơn bạn đã tin tưởng <strong>Medi Den</strong>.</p>
+                        <div class="order-info-summary">
+                            <p><strong>Người nhận:</strong> <span id="res-name"></span></p>
+                            <p><strong>Số điện thoại:</strong> <span id="res-phone"></span></p>
+                            <p><strong>Địa chỉ:</strong> <span id="res-address"></span></p>
+                            <p><strong>Thanh toán:</strong> <span id="res-payment"></span></p>
+                        </div>
+                        <button class="btn-pink-large" onclick="location.reload()">TIẾP TỤC MUA SẮM</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer>
         <div class="footer-brands">
             <div class="brand-item"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg"
@@ -462,9 +611,10 @@
                 </div>
                 <div class="social-icons">
                     <a href="https://www.facebook.com/dang.hung.anh.887452"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/accounts/login/?next=%2Fnoobbon3793%2F&source=omni_redirect"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.instagram.com/accounts/login/?next=%2Fnoobbon3793%2F&source=omni_redirect"><i
+                            class="fab fa-instagram"></i></a>
                     <a href="https://www.youtube.com/@nercatto-w6n"><i class="fa-brands fa-youtube"></i>
-</a>
+                    </a>
 
                 </div>
             </div>
